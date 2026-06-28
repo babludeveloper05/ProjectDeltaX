@@ -1,0 +1,841 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cream: var(--cream);
+  --color-cream-foreground: var(--cream-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.985 0 60);
+  --foreground: oklch(0.18 0 60);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0 60);
+  --primary: oklch(0.55 0 35);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.95 0 60);
+  --secondary-foreground: oklch(0.22 0 60);
+  --muted: oklch(0.95 0 60);
+  --muted-foreground: oklch(0.5 0 60);
+  --accent: oklch(0.93 0 60);
+  --accent-foreground: oklch(0.22 0 60);
+  --destructive: oklch(0.58 0 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.62 0 160);
+  --success-foreground: oklch(0.98 0 0);
+  --warning: oklch(0.7 0 65);
+  --warning-foreground: oklch(0.98 0 0);
+  --border: oklch(0.9 0 60);
+  --input: oklch(0.9 0 60);
+  --ring: oklch(0.55 0 35);
+  --cream: oklch(0.95 0 60);
+  --cream-foreground: oklch(0.2 0 60);
+  --chart-1: oklch(0.65 0 35);
+  --chart-2: oklch(0.7 0 160);
+  --chart-3: oklch(0.75 0 80);
+  --chart-4: oklch(0.6 0 300);
+  --chart-5: oklch(0.7 0 15);
+  --sidebar: oklch(0.97 0 60);
+  --sidebar-foreground: oklch(0.18 0 60);
+  --sidebar-primary: oklch(0.55 0 35);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.93 0 60);
+  --sidebar-accent-foreground: oklch(0.22 0 60);
+  --sidebar-border: oklch(0.9 0 60);
+  --sidebar-ring: oklch(0.55 0 35);
+}
+
+.dark {
+  --background: oklch(0.16 0 60);
+  --foreground: oklch(0.96 0 60);
+  --card: oklch(0.2 0 60);
+  --card-foreground: oklch(0.96 0 60);
+  --popover: oklch(0.2 0 60);
+  --popover-foreground: oklch(0.96 0 60);
+  --primary: oklch(0.78 0 65);
+  --primary-foreground: oklch(0.18 0 60);
+  --secondary: oklch(0.26 0 60);
+  --secondary-foreground: oklch(0.96 0 60);
+  --muted: oklch(0.24 0 60);
+  --muted-foreground: oklch(0.7 0 60);
+  --accent: oklch(0.28 0 60);
+  --accent-foreground: oklch(0.96 0 60);
+  --destructive: oklch(0.68 0 22);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.72 0 160);
+  --success-foreground: oklch(0.16 0 60);
+  --warning: oklch(0.8 0 65);
+  --warning-foreground: oklch(0.16 0 60);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.78 0 65);
+  --cream: oklch(0.95 0 60);
+  --cream-foreground: oklch(0.2 0 60);
+  --chart-1: oklch(0.78 0 65);
+  --chart-2: oklch(0.72 0 160);
+  --chart-3: oklch(0.8 0 90);
+  --chart-4: oklch(0.68 0 300);
+  --chart-5: oklch(0.72 0 15);
+  --sidebar: oklch(0.2 0 60);
+  --sidebar-foreground: oklch(0.96 0 60);
+  --sidebar-primary: oklch(0.78 0 65);
+  --sidebar-primary-foreground: oklch(0.18 0 60);
+  --sidebar-accent: oklch(0.26 0 60);
+  --sidebar-accent-foreground: oklch(0.96 0 60);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.78 0 65);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: oklch(0.78 0 65 / 0.32);
+    color: var(--foreground);
+  }
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* ============================================================
+   PROJECT DELTA — Shell Foundation
+   ============================================================ */
+
+@layer delta {
+  .ambient {
+    background:
+      radial-gradient(120% 80% at 12% 8%, oklch(0.32 0 60 / 0.22), transparent 60%),
+      radial-gradient(100% 70% at 88% 92%, oklch(0.34 0 35 / 0.16), transparent 60%),
+      radial-gradient(80% 60% at 50% 50%, oklch(0.22 0 60 / 0.1), transparent 70%),
+      var(--background);
+    color: var(--foreground);
+  }
+
+  .ambient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    z-index: 0;
+  }
+
+  .glass {
+    background: linear-gradient(160deg, oklch(1 0 0 / 0.045), oklch(1 0 0 / 0.012));
+    border: 1px solid oklch(1 0 0 / 0.08);
+    backdrop-filter: blur(18px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    box-shadow:
+      0 1px 0 oklch(1 0 0 / 0.06) inset,
+      0 12px 36px -22px oklch(0 0 0 / 0.7);
+  }
+
+  .glass-strong {
+    background: linear-gradient(160deg, oklch(0.22 0 60 / 0.78), oklch(0.18 0 60 / 0.66));
+    border: 1px solid oklch(1 0 0 / 0.08);
+    backdrop-filter: blur(24px) saturate(130%);
+    -webkit-backdrop-filter: blur(24px) saturate(130%);
+    box-shadow:
+      0 1px 0 oklch(1 0 0 / 0.07) inset,
+      0 20px 50px -28px oklch(0 0 0 / 0.85);
+  }
+
+  :root:not(.dark) .glass-strong {
+    background: linear-gradient(160deg, oklch(1 0 0 / 0.86), oklch(0.98 0 60 / 0.78));
+    border: 1px solid oklch(0 0 0 / 0.06);
+  }
+
+  .glow-primary {
+    box-shadow:
+      0 0 0 1px oklch(0.78 0 65 / 0.4),
+      0 8px 24px -8px oklch(0.78 0 65 / 0.5),
+      0 0 32px -4px oklch(0.78 0 65 / 0.3);
+  }
+  .elev-1 {
+    box-shadow: 0 4px 14px -8px oklch(0 0 0 / 0.5);
+  }
+  .elev-2 {
+    box-shadow: 0 8px 24px -10px oklch(0 0 0 / 0.65);
+  }
+
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 0.16) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: oklch(1 0 0 / 0.14);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb:hover {
+    background: oklch(1 0 0 / 0.24);
+    background-clip: padding-box;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scroll-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scroll-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes delta-marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .delta-marquee {
+    animation: delta-marquee 28s linear infinite;
+  }
+
+  @keyframes delta-live-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
+  }
+  .delta-live-dot {
+    animation: delta-live-pulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes delta-flame {
+    0%, 100% { transform: scaleY(1) translateY(0); opacity: 1; }
+    50% { transform: scaleY(1.12) translateY(-1px); opacity: 0.92; }
+  }
+  .delta-flame {
+    animation: delta-flame 1.8s ease-in-out infinite;
+  }
+
+  @keyframes deltaWidgetIn {
+    from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .delta-component-enter {
+    animation: deltaWidgetIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .delta-focusable:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--background),
+      0 0 0 4px oklch(0.78 0 65 / 0.85);
+  }
+
+  @keyframes delta-typing {
+    0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+    40% { opacity: 1; transform: translateY(-3px); }
+  }
+  .delta-typing-dot {
+    animation: delta-typing 0.9s ease-in-out infinite;
+  }
+
+  /* Subtle pulsing glow for the "On Fire" streak badge icon. */
+  @keyframes delta-pulse-glow {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 0 oklch(1 0 0 / 0)); }
+    50%      { opacity: 0.78; filter: drop-shadow(0 0 4px color-mix(in oklch, var(--warning) 60%, transparent)); }
+  }
+  .delta-pulse-glow {
+    animation: delta-pulse-glow 1.8s ease-in-out infinite;
+  }
+
+  /* Diagonal light sweep across a card on hover. Apply `.delta-shimmer-sweep`
+     to any relatively-positioned card with `overflow: hidden`. */
+  @keyframes delta-shimmer {
+    0%   { background-position: -200% 0; }
+    100% { background-position:  200% 0; }
+  }
+  .delta-shimmer-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+  .delta-shimmer-sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,
+      transparent 30%,
+      oklch(1 0 0 / 0.10) 50%,
+      transparent 70%);
+    background-size: 200% 100%;
+    background-position: -200% 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+  .delta-shimmer-sweep:hover::after {
+    opacity: 1;
+    animation: delta-shimmer 1.2s ease-out;
+  }
+
+  /* Soft pulsing glow for the "Today" column in the WeeklySchedule widget.
+     Uses color-mix on var(--primary) so it adapts to the active theme. */
+  @keyframes delta-today-pulse {
+    0%, 100% { filter: drop-shadow(0 0 0 color-mix(in oklch, var(--primary) 0%, transparent)); }
+    50%      { filter: drop-shadow(0 0 4px color-mix(in oklch, var(--primary) 55%, transparent)); }
+  }
+  .delta-today-pulse {
+    animation: delta-today-pulse 2.4s ease-in-out infinite;
+  }
+
+  /* Round 7 — additional polish utilities */
+
+  /* Gradient text helper — fade foreground → primary across the text.
+     Use on inline headings or large stat numbers for a subtle lift. */
+  .delta-text-gradient {
+    background: linear-gradient(135deg, var(--foreground) 0%, var(--primary) 120%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Card press feedback — apply to any clickable card. Slight scale-down
+     on active, with a smooth spring-back on release. */
+  .delta-card-press {
+    transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .delta-card-press:active {
+    transform: scale(0.97);
+  }
+
+  /* Staggered fade-in-up — for lists/grids. Apply to a parent and each
+     child gets a delay based on its index (use --di CSS var per child). */
+  @keyframes delta-fade-in-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .delta-fade-in-up {
+    animation: delta-fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--di, 0) * 60ms);
+  }
+
+  /* Soft inner border highlight on hover — pairs with `hover:` Tailwind
+     classes for a "lit edge" effect on glass cards. */
+  .delta-lit-edge {
+    position: relative;
+  }
+  .delta-lit-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg,
+      color-mix(in oklch, var(--primary) 40%, transparent) 0%,
+      transparent 50%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 200ms ease-out;
+    pointer-events: none;
+  }
+  .delta-lit-edge:hover::before {
+    opacity: 1;
+  }
+
+  /* Markdown prose */
+  .delta-prose h1 { font-size: 1.375rem; font-weight: 700; color: var(--foreground); margin: 1rem 0 0.5rem; line-height: 1.25; }
+  .delta-prose h2 { font-size: 1.125rem; font-weight: 700; color: var(--foreground); margin: 0.85rem 0 0.4rem; line-height: 1.3; }
+  .delta-prose h3 { font-size: 1rem; font-weight: 600; color: var(--foreground); margin: 0.65rem 0 0.3rem; line-height: 1.35; }
+  .delta-prose p { font-size: 0.875rem; line-height: 1.6; color: var(--foreground); margin: 0.4rem 0; }
+  .delta-prose ul { list-style: disc; padding-left: 1.25rem; margin: 0.4rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .delta-prose ol { list-style: decimal; padding-left: 1.5rem; margin: 0.4rem 0; display: flex; flex-direction: column; gap: 0.25rem; }
+  .delta-prose li { font-size: 0.875rem; line-height: 1.6; color: var(--foreground); }
+  .delta-prose li::marker { color: var(--muted-foreground); }
+  .delta-prose strong { font-weight: 600; color: var(--foreground); }
+  .delta-prose em { font-style: italic; }
+  .delta-prose code { font-family: var(--font-mono); font-size: 0.75rem; background: oklch(1 0 0 / 0.1); color: var(--primary); padding: 0.1rem 0.35rem; border-radius: 0.3rem; }
+  .delta-prose pre { background: oklch(1 0 0 / 0.05); border: 1px solid var(--border); border-radius: 0.5rem; padding: 0.75rem 0.9rem; overflow-x: auto; margin: 0.5rem 0; }
+  .delta-prose pre code { background: transparent; color: var(--foreground); padding: 0; font-size: 0.78rem; }
+  .delta-prose blockquote { border-left: 3px solid var(--primary); padding: 0.1rem 0 0.1rem 0.85rem; margin: 0.5rem 0; color: var(--muted-foreground); font-style: italic; }
+  .delta-prose a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  .delta-prose a:hover { filter: brightness(1.15); }
+  .delta-prose table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; font-size: 0.8rem; }
+  .delta-prose th, .delta-prose td { border: 1px solid var(--border); padding: 0.35rem 0.55rem; text-align: left; }
+  .delta-prose th { background: oklch(1 0 0 / 0.05); font-weight: 600; color: var(--foreground); }
+  .delta-prose hr { border: 0; border-top: 1px solid var(--border); margin: 0.75rem 0; }
+  .delta-prose h1:first-child, .delta-prose h2:first-child, .delta-prose h3:first-child, .delta-prose p:first-child { margin-top: 0; }
+
+  /* Round 8 (R8-A) — additional polish utilities */
+
+  /* Gentle moving sheen on hover — pairs with `.delta-shimmer-sweep` but
+     softer and slower (1.6s). Apply to a relatively-positioned hero card
+     with `overflow: hidden` for a subtle "lit from above" sweep. */
+  @keyframes delta-shine {
+    0%   { background-position: -150% 0; }
+    100% { background-position:  250% 0; }
+  }
+  .delta-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .delta-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg,
+      transparent 35%,
+      oklch(1 0 0 / 0.06) 50%,
+      transparent 65%);
+    background-size: 200% 100%;
+    background-position: -150% 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+  }
+  .delta-shine:hover::after {
+    opacity: 1;
+    animation: delta-shine 1.6s ease-out;
+  }
+
+  /* Slow rotating conic-gradient ring (8s linear infinite) for "featured"
+     elements. Uses the same mask trick as `.delta-lit-edge` to render only
+     a thin ring around the element's border-radius. */
+  @keyframes delta-ring-spin {
+    to { transform: rotate(360deg); }
+  }
+  .delta-ring-spin {
+    position: relative;
+  }
+  .delta-ring-spin::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(from 0deg, var(--primary), transparent 65%, var(--primary));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: delta-ring-spin 8s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Pop-in entrance — scale 0.9 + opacity 0 → 1, with a slight overshoot
+     via cubic-bezier(0.34, 1.56, 0.64, 1). For badges/notifications that
+     appear (e.g. unlocked-achievement checkmark). */
+  @keyframes delta-pop-in {
+    0%   { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  .delta-pop-in {
+    animation: delta-pop-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  /* Shimmering placeholder background for loading states. Apply to a block
+     element to give it a skeleton "loading" appearance. Reuses the
+     `delta-shimmer` keyframes already defined above. */
+  .delta-skeleton {
+    background: linear-gradient(90deg,
+      oklch(1 0 0 / 0.04),
+      oklch(1 0 0 / 0.08),
+      oklch(1 0 0 / 0.04));
+    background-size: 200% 100%;
+    animation: delta-shimmer 1.6s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Round 9 (R9-A) — scale bounce for calendar day click */
+  @keyframes scale-bounce {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.15); }
+    70%  { transform: scale(0.95); }
+    100% { transform: scale(1); }
+  }
+
+  /* Round 9 (R9-B) — additional polish utilities */
+
+  /* Timer completion burst — small dots radiate outward from center */
+  @keyframes delta-burst {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  .delta-burst {
+    animation: delta-burst 0.6s ease-out forwards;
+  }
+
+  /* Gentle pulse for active/running indicators */
+  @keyframes delta-soft-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+  .delta-soft-pulse {
+    animation: delta-soft-pulse 2s ease-in-out infinite;
+  }
+
+  /* Sparkline dot — tiny circle with a subtle glow */
+  .delta-sparkline-dot {
+    filter: drop-shadow(0 0 2px color-mix(in oklch, var(--primary) 50%, transparent));
+  }
+
+  /* Floating card animation — gentle hover float */
+  @keyframes delta-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  .delta-float {
+    animation: delta-float 3s ease-in-out infinite;
+  }
+
+  /* Timer completion confetti ring — positioned dots that burst outward */
+  @keyframes delta-confetti {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.4); opacity: 0; }
+  }
+  .delta-timer-complete {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .delta-timer-complete-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    margin: -3px 0 0 -3px;
+    animation: delta-confetti 0.6s ease-out forwards;
+  }
+
+  /* Glow ring around circular timer when running */
+  .delta-timer-running-ring {
+    box-shadow: 0 0 12px 2px color-mix(in oklch, var(--primary) 40%, transparent);
+    animation: delta-soft-pulse 2s ease-in-out infinite;
+  }
+
+  /* Round 10 (R10-D) — additional polish utilities */
+
+  /* Subtle hover lift + primary border glow for interactive cards.
+     Pairs with `.delta-lit-edge` / `.delta-card-press` for layered feedback. */
+  .delta-card-hover {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .delta-card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -8px color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+
+  /* Skeleton/loading placeholder with a diagonal foreground-tinted shimmer.
+     Reuses the existing `@keyframes delta-shimmer` (defined above).
+     Distinct from `.delta-skeleton`: diagonal direction + adaptive
+     foreground tint (visible in both light & dark themes). */
+  .delta-shimmer {
+    background: linear-gradient(110deg,
+      color-mix(in oklch, var(--foreground) 4%, transparent) 25%,
+      color-mix(in oklch, var(--foreground) 12%, transparent) 50%,
+      color-mix(in oklch, var(--foreground) 4%, transparent) 75%);
+    background-size: 200% 100%;
+    animation: delta-shimmer 1.6s ease-in-out infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Primary-to-foreground gradient text clip — for hero numbers/titles.
+     Distinct from `.delta-text-gradient` (foreground→primary): this variant
+     starts with primary, giving the text a more "branded" feel. */
+  .delta-gradient-text {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--foreground) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Small pulsing dot with a primary-colored glow halo — for "live" /
+     "active" indicators. Reuses the existing `@keyframes delta-soft-pulse`. */
+  .delta-glow-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 6px 1px color-mix(in oklch, var(--primary) 60%, transparent);
+    animation: delta-soft-pulse 2s ease-in-out infinite;
+  }
+
+  /* Quick scale bounce for number updates — apply with a `key` prop on the
+     number span that changes when the source value changes; the remount
+     re-triggers this 300ms animation. */
+  @keyframes delta-tick {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  .delta-tick {
+    animation: delta-tick 300ms ease-out;
+  }
+
+  /* Horizontal divider with a centered primary glow fade — for separating
+     page sections with a subtle visual cue. */
+  .delta-divider-glow {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg,
+      transparent,
+      color-mix(in oklch, var(--primary) 40%, transparent),
+      transparent);
+    border: 0;
+  }
+
+  /* Round 11 (R11-C) — additional polish utilities */
+
+  /* Animated aurora gradient background — slow ambient atmosphere for page
+     wrappers or hero sections. 2-3 radial gradients using primary + warning
+     tints, with a 24s background-position loop. Low opacities (4-10%) so it
+     reads as ambient atmosphere, not a loud background. Layered atop the
+     existing `.ambient` shell background. */
+  @keyframes delta-aurora {
+    0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+    50%      { background-position: 30% 20%, 70% 80%, 60% 40%; }
+  }
+  .delta-aurora {
+    background-image:
+      radial-gradient(60% 50% at 10% 10%, color-mix(in oklch, var(--primary) 10%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 90% 90%, color-mix(in oklch, var(--warning) 8%, transparent), transparent 70%),
+      radial-gradient(70% 60% at 50% 50%, color-mix(in oklch, var(--primary) 4%, transparent), transparent 80%);
+    background-size: 200% 200%, 200% 200%, 200% 200%;
+    background-position: 0% 0%, 100% 100%, 50% 50%;
+    background-repeat: no-repeat;
+    animation: delta-aurora 24s ease-in-out infinite;
+  }
+
+  /* Animated underline that grows from left to right on hover. Apply to
+     section titles, nav-like text labels, or any inline text element. Uses
+     a `::after` pseudo-element with `transform: scaleX(0) → scaleX(1)` and
+     `transform-origin: left`; the gradient goes primary → primary-50%-transparent
+     so the underline "fades" as it extends. */
+  .delta-underline-grow {
+    position: relative;
+  }
+  .delta-underline-grow::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: linear-gradient(90deg,
+      var(--primary),
+      color-mix(in oklch, var(--primary) 50%, transparent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    pointer-events: none;
+  }
+  .delta-underline-grow:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Thin horizontal line with a shimmering light sweep traveling across it.
+     The line itself is `var(--border)`; the shine is `var(--primary)`. Use
+     as a decorative divider between sections. The sweep uses a 3s ease-in-out
+     infinite loop on `background-position`. */
+  @keyframes delta-shine-line {
+    0%   { background-position: -150% 0; }
+    100% { background-position:  250% 0; }
+  }
+  .delta-shine-line {
+    position: relative;
+    height: 1px;
+    width: 100%;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .delta-shine-line::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+      transparent 30%,
+      color-mix(in oklch, var(--primary) 80%, transparent) 50%,
+      transparent 70%);
+    background-size: 200% 100%;
+    background-position: -150% 0;
+    animation: delta-shine-line 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* Card hover lift — stronger than `.delta-card-hover` (which is border-glow
+     focused at -2px + 8px shadow). This one is shadow + lift focused:
+     `translateY(-4px)` + a soft drop shadow that grows (`0 12px 40px -12px`
+     primary-tinted). Apply to interactive cards (quiz cards, video cards,
+     chapter cards, setting rows). */
+  .delta-hover-lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .delta-hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -12px color-mix(in oklch, var(--primary) 25%, transparent);
+  }
+
+  /* Quick pronounced scale "pop" for value-change emphasis moments. Apply
+     via React `key` remount (like `.delta-tick`) on stat numbers / toggles /
+     badge counts when they change. The animation fires once on mount.
+
+     Note on differentiation: the spec said delta-tick-pop = "1 → 1.15 → 1
+     over 0.25s" and claimed .delta-tick is "1 → 1.05 → 1" — but the actual
+     existing .delta-tick keyframes are 1 → 1.15 → 1 @ 300ms. To make
+     .delta-tick-pop genuinely "more pronounced" per the spec's intent, the
+     peak is bumped to 1.25 (clearly bigger than .delta-tick's 1.15) and
+     the duration is 250ms (50ms faster than .delta-tick's 300ms). */
+  @keyframes delta-tick-pop {
+    0%   { transform: scale(1); }
+    40%  { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+  .delta-tick-pop {
+    animation: delta-tick-pop 250ms ease-out;
+  }
+
+  /* Subtle background grid pattern with a primary-tinted glow, for empty
+     background areas or as a page backdrop accent. Very low opacity primary
+     grid lines (6% tint) at 32px spacing + a radial glow at center. */
+  .delta-grid-glow {
+    background-image:
+      linear-gradient(color-mix(in oklch, var(--primary) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklch, var(--primary) 6%, transparent) 1px, transparent 1px),
+      radial-gradient(60% 50% at 50% 50%, color-mix(in oklch, var(--primary) 8%, transparent), transparent 70%);
+    background-size: 32px 32px, 32px 32px, 100% 100%;
+    background-position: 0 0, 0 0, center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .delta-marquee,
+    .delta-live-dot,
+    .delta-flame,
+    .delta-component-enter,
+    .delta-typing-dot,
+    .delta-pulse-glow,
+    .delta-today-pulse,
+    .delta-shimmer-sweep::after,
+    .delta-fade-in-up,
+    .delta-card-press,
+    .delta-shine::after,
+    .delta-ring-spin::before,
+    .delta-pop-in,
+    .delta-skeleton,
+    .delta-burst,
+    .delta-soft-pulse,
+    .delta-sparkline-dot,
+    .delta-float,
+    .delta-timer-complete-dot,
+    .delta-timer-running-ring,
+    .delta-card-hover,
+    .delta-shimmer,
+    .delta-gradient-text,
+    .delta-glow-dot,
+    .delta-tick,
+    .delta-divider-glow,
+    .delta-aurora,
+    .delta-underline-grow,
+    .delta-underline-grow::after,
+    .delta-shine-line,
+    .delta-shine-line::after,
+    .delta-hover-lift,
+    .delta-tick-pop,
+    .delta-grid-glow {
+      animation: none !important;
+      transition: none !important;
+      filter: none !important;
+    }
+  }
+}
+
+@utility line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@utility line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing Ball Speed-Time Graph</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        canvas {
+            border: 1px solid #333;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .info {
+            margin-top: 20px;
+            text-align: center;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bouncing Ball Speed-Time Graph (0-12s)</h1>
+    <canvas id="graphCanvas" width="800" height="500"></canvas>
+    <div class="info">
+        <p>The ball is dropped from 90m height and loses 1/10 of its speed at each collision.</p>
+        <p>Key points: First impact at t=4.24s (v=42.43 m/s), subsequent impacts with decreasing speed.</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Graph dimensions
+        const width = canvas.width;
+        const height = canvas.height;
+        const padding = 50;
+        const graphWidth = width - 2 * padding;
+        const graphHeight = height - 2 * padding;
+
+        // Data points for the graph
+        const g = 10; // acceleration due to gravity
+        const initialHeight = 90;
+        const speedLossFactor = 0.9; // retains 9/10 of speed after each collision
+
+        // Calculate initial time and speed
+        const t1 = Math.sqrt(2 * initialHeight / g); // time to first collision
+        const v1 = Math.sqrt(2 * g * initialHeight); // speed before first collision
+
+        // Initialize data arrays
+        let times = [0];
+        let speeds = [0];
+        let currentSpeed = v1;
+        let currentTime = t1;
+
+        // Generate data points
+        while (currentTime < 12) {
+            // Add falling phase
+            times.push(currentTime);
+            speeds.push(currentSpeed);
+
+            // Add time to reach maximum height after bounce
+            const riseTime = currentSpeed / g;
+            currentTime += riseTime;
+            times.push(currentTime);
+            speeds.push(0);
+
+            // Add time to fall back down
+            currentTime += riseTime;
+            times.push(currentTime);
+
+            // Reduce speed for next bounce
+            currentSpeed *= speedLossFactor;
+            speeds.push(currentSpeed);
+        }
+
+        // Ensure we don't exceed 12s
+        if (currentTime > 12) {
+            const lastTime = times[times.length - 2];
+            const lastSpeed = speeds[speeds.length - 2];
+            const timeDiff = 12 - lastTime;
+            const speedDiff = -g * timeDiff;
+
+            times[times.length - 1] = 12;
+            speeds[speeds.length - 1] = lastSpeed + speedDiff;
+        }
+
+        // Draw axes
+        ctx.beginPath();
+        ctx.strokeStyle = '#333';
+        ctx.lineWidth = 2;
+
+        // X-axis
+        ctx.moveTo(padding, height - padding);
+        ctx.lineTo(width - padding, height - padding);
+
+        // Y-axis
+        ctx.moveTo(padding, height - padding);
+        ctx.lineTo(padding, padding);
+
+        ctx.stroke();
+
+        // Draw axis labels
+        ctx.fillStyle = '#333';
+        ctx.font = '14px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText('Time (s)', width / 2, height - 10);
+
+        ctx.save();
+        ctx.translate(15, height / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillText('Speed (m/s)', 0, 0);
+        ctx.restore();
+
+        // Draw grid lines
+        ctx.strokeStyle = '#ddd';
+        ctx.lineWidth = 1;
+
+        // Vertical grid lines
+        for (let i = 0; i <= 12; i += 2) {
+            const x = padding + (i / 12) * graphWidth;
+            ctx.beginPath();
+            ctx.moveTo(x, padding);
+            ctx.lineTo(x, height - padding);
+            ctx.stroke();
+
+            ctx.fillStyle = '#666';
+            ctx.fillText(i.toString(), x, height - padding + 20);
+        }
+
+        // Horizontal grid lines
+        const maxSpeed = 45;
+        for (let i = 0; i <= maxSpeed; i += 10) {
+            const y = height - padding - (i / maxSpeed) * graphHeight;
+            ctx.beginPath();
+            ctx.moveTo(padding, y);
+            ctx.lineTo(width - padding, y);
+            ctx.stroke();
+
+            ctx.fillStyle = '#666';
+            ctx.textAlign = 'right';
+            ctx.fillText(i.toString(), padding - 10, y + 5);
+        }
+
+        // Draw the graph
+        ctx.beginPath();
+        ctx.strokeStyle = '#2962FF';
+        ctx.lineWidth = 3;
+
+        for (let i = 0; i < times.length; i++) {
+            const x = padding + (times[i] / 12) * graphWidth;
+            const y = height - padding - (speeds[i] / maxSpeed) * graphHeight;
+
+            if (i === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
+        }
+
+        ctx.stroke();
+
+        // Mark key points
+        ctx.fillStyle = '#FF0000';
+
+        // First collision
+        const firstCollisionX = padding + (t1 / 12) * graphWidth;
+        const firstCollisionY = height - padding - (v1 / maxSpeed) * graphHeight;
+        ctx.beginPath();
+        ctx.arc(firstCollisionX, firstCollisionY, 5, 0, 2 * Math.PI);
+        ctx.fill();
+
+        // Add annotations
+        ctx.fillStyle = '#333';
+        ctx.font = '12px Arial';
+        ctx.textAlign = 'left';
+        ctx.fillText('First collision', firstCollisionX + 10, firstCollisionY - 10);
+    </script>
+</body>
+</html>

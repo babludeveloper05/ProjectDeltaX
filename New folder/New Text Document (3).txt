@@ -1,0 +1,74 @@
+1. Project Rules & Constraints
+[unknown] - [NEVER] use traditional page routing; the app is a Spatial Workbench with horizontally scrolled sections. "instead of pages we will use horizontally scrolled sections and canvas"
+[unknown] - [NEVER] allow vertical scrolling or overflowing of contents. "reduce vertically scrolling and over flowing of contents"
+[unknown] - [ALWAYS] ensure sections detect the aspect ratio of the device automatically. "ensuring that section detects the aspect ratio of the device automatically"
+[unknown] - [ALWAYS] maintain perfect symmetry in the UI layout. "with every thing in perfect symmetry"
+[unknown] - [ALWAYS] store canvases independently. "we will store canvases independently which renders into the horizontal section tree"
+[unknown] - [NEVER] use fixed px or rem for widget internal scaling; use vmin, vmax, or container query units.
+[unknown] - [ALWAYS] lock UI to 100vw and 100dvh with overflow: hidden globally.
+[unknown] - [ALWAYS] use CSS Container Queries for aspect-ratio adaptation.
+[unknown] - [ALWAYS] execute custom user widgets inside sandboxed iframes (sandbox="allow-scripts") communicating via postMessage.
+[unknown] - [ALWAYS] structure data with CRDTs from day one to allow zero-data-loss cloud sync between devices in the future.
+[unknown] - [ALWAYS] maintain a hidden "Semantic DOM" for screen readers and accessibility.
+[unknown] - [ALWAYS] require every Object to declare a manifest.json defining its spatial contract (allowed aspect ratios, min width/height, permissions).
+[unknown] - [PREFER] "Page Peeling" (like Apple Books) for long text instead of scrolling.
+[unknown] - [PREFER] Vim-style spatial keyboard navigation (H/L for sections, J/K for canvases, Tab for objects).
+
+2. Project Overview & Identity
+[unknown] - Core Purpose: "to make an offline application based on web tech(sveletkit + tailwind + motion(successor of framer motion)) for learners where each user can personalize whole application according to them"
+[unknown] - Target Audience: Learners and advanced users who want to program their own environments. "advanced users where they can make their own widget items, make own pages and more {via programming}"
+[unknown] - High-level Philosophy: "creativity is limitless addup many things to make it professional scaleable" - It feels like a native OS (similar to visionOS or Figma) rather than a web app.
+
+3. Tech Stack & Architecture
+[unknown] - Frontend Framework: SvelteKit (SPA/Static offline mode).
+[unknown] - Styling: Tailwind CSS + CSS Container Queries.
+[unknown] - Animations: Motion (successor of framer motion).
+[unknown] - Database: RxDB or SQLite-WASM (Offline-first, local storage structured with CRDTs).
+[unknown] - Code Editor: Monaco Editor or CodeMirror 6 (for the user Playground).
+[unknown] - Desktop Wrapper (Optional): Tauri (for native file system access and true background processing).
+[unknown] - Core Architecture: 3-Tier Spatial Architecture (Tier 1: Workspaces/H-Sections, Tier 2: Canvases/Independent Panels, Tier 3: Objects/Widgets). Decoupled Tree Engine.
+
+4. System Design & Data Models
+[unknown] - H-Section Document Schema: { "id": "section_01", "name": "Study Space", "canvasRefs": ["canvas_A", "canvas_B"], "layout": "elastic-bento" } (H-Section merely holds an array of canvasRefs).
+[unknown] - Independent Canvas Document Schema: { "id": "canvas_A", "type": "notevault", "title": "Physics Notes", "objects": ["obj_time", "obj_streak"], "state": { "activeNote": "quantum.md", "zoomLevel": 1.2 } }
+[unknown] - Object Manifest Schema: { "name": "Custom Clock", "aspectRatio": ["1:1", "2:1"], "minWidth": 200, "minHeight": 200, "resizable": false, "permissions": ["local-db", "emit-events"] }
+[unknown] - Rendering Pipeline: Workspace Track -> H-Section -> CanvasRenderer -> Object. Svelte dynamically renders the tree using <svelte:component>.
+[unknown] - Global Event Bus: Pub/Sub model using Svelte Stores for Objects to communicate across Canvases (e.g., Video Object emits a timestamp -> Note Object listens and auto-inserts a bookmark).
+
+5. Features, Modules & Milestones
+[unknown] - Command Center (Overview): A symmetrical grid of micro-Objects (Time, Streak, Daily Briefing). Acts as the launchpad. [STATUS: planned]
+[unknown] - Video Explore: A distraction-free UI shell for YouTube/PhysicsWallah. Features timestamped bookmarks that can be dragged into notes. [STATUS: planned]
+[unknown] - NoteVault: A hybrid of Notion (slash commands) and Obsidian (bidirectional linking). Features spatial whiteboards and a local knowledge graph. [STATUS: planned]
+[unknown] - Test Engine: One question at a time, perfectly centered. Features Spaced Repetition (SRS) and horizontal progress tracking. [STATUS: planned]
+[unknown] - Analytics: GitHub-style heatmaps, time-tracking logs, and weakness radar charts. [STATUS: planned]
+[unknown] - The Playground: An embedded IDE to write Svelte code for custom Objects/Canvases. Features live preview and a clean Nexus API. [STATUS: planned]
+[unknown] - Elastic Bento Box Layout Engine: Algorithm where adding an Object to a Canvas reshapes the grid dynamically, pushing excess Objects to a "Hidden Stack" to prevent overflow. [STATUS: planned]
+[unknown] - Safe Mode (Bricking Prevention): Boots into a minimal recovery environment disabling custom Objects if the app crashes 3 times on boot. [STATUS: planned]
+[unknown] - Sandbox Security: Custom widgets execute inside sandboxed iframes communicating via postMessage. [STATUS: planned]
+[unknown] - The Vault: Offline backup and export bundling DB, settings, and code into an encrypted .nexus file. [STATUS: planned]
+[unknown] - Spatial Audio Engine: Audio panning tied to spatial layout (Web Audio API). [STATUS: planned]
+[unknown] - Minimap Navigation: Mission Control view showing all H-Sections, Canvases, and Objects as a blueprint. [STATUS: planned]
+[unknown] - Phase 1: The Foundation: Set up SvelteKit, Tailwind, RxDB, strict horizontal track, H-Sections, CSS Container Queries, and decoupled Canvas tree rendering. [STATUS: in-progress]
+
+6. Bugs, Incidents & Known Issues
+(no data recorded)
+
+7. Integrations & External Dependencies
+[unknown] - YouTube/PhysicsWallah/Coursera: Video platforms targeted for the UI shell integration.
+[unknown] - WebLLM/Ollama: Local AI integration for generating quizzes and summarizing videos offline (deferred to Phase 5).
+
+8. Design Principles & Conventions
+[unknown] - No vertical scrolling ever; content is scaled to fit via Container Queries and CSS Grid.
+[unknown] - Spatial memory: Users remember things by "going left" or "going right", not by clicking into menus.
+[unknown] - Use "Page Peeling" (like Apple Books) for long text instead of scrolling.
+[unknown] - Use "Focus Matrix" for code editors/settings to overlay the H-Section (blurring background) instead of scrolling.
+[unknown] - Gestural Keyboard Navigation: Vim-style spatial navigation (H/L for sections, J/K for canvases, Tab for objects).
+[unknown] - Widgets must use vmin, vmax, or container query units (cqw, cqh) for internal padding, typography, and spacing, rather than fixed px or rem.
+
+9. Team, Roles & Context
+(no data recorded)
+
+10. Open Questions & Deferred Decisions
+[unknown] - Tauri Wrapper: Decided as optional but recommended for native file system access, deferred for now.
+[unknown] - Local AI Integration: WebLLM or Ollama deferred to Phase 5.
+[unknown] - Cloud Sync: CRDTs included from day one to allow zero-data-loss cloud sync between devices in the future, but actual sync implementation is deferred.
